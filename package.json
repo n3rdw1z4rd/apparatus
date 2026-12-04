@@ -1,7 +1,7 @@
 {
     "name": "apparatus",
     "private": true,
-    "version": "0.1.0",
+    "version": "0.2.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
@@ -34,7 +34,7 @@
         "network": "proxy-net",
         "publish": false
     },
-        "allowScripts": {
+    "allowScripts": {
         "fsevents@2.3.3": true,
         "esbuild": true
     },
