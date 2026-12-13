@@ -5,7 +5,7 @@ moved into `@n3rdw1z4rd/core`, and the old packages are being deprecated. This f
 repo needs to change. It was written from a read of the code; nothing here has been changed yet.
 Delete this file in the PR that finishes the work.
 
-Written 2026-12-13, against `main` at `55f55ce`.
+Written 2026-12-13, against `main` at `78b8f00`.
 
 ## Before you start
 
@@ -84,13 +84,20 @@ smoke-ui-node-graph being linked; update it.
     one; it commits on Enter or blur, clamps, and works with `scrubNumbers`).
   - `SeedInput` in `src/ui/controls-dom.tsx:11` → `SeedField({ signal })` (takes a Signal instead of
     reading the store; adds a random-seed button).
-  - `Stats` in `src/main.tsx:27` → one `Stat` per value, if the one-line `·`-separated look isn't
-    needed; otherwise keep it until a status bar lands.
+  - `Stats` in `src/main.tsx:27` → `StatusBar({ inline: true })` with one child per value (it keeps
+    the one-line `·`-separated look), or one `Stat` per value.
   - `visibleWhen(signal, display?)` for the inline `computed(() => ... ? '' : 'none')` display bindings.
-- **Not in core yet** (CONSOLIDATION.md): `Btn` / `ActionBar` (`src/ui/action-bar.tsx:8`, `:20`) and `Icon`
-  (`src/ui/icons.tsx:22`), candidate 3; `Hierarchy` (`src/ui/hierarchy.tsx:19`), candidate 10;
-  `ExamplesMenu` (`src/graph/main.tsx:34`), candidate 12; `SheetGrip` (`src/ui/dock.tsx:15`),
-  candidate 13. Keep them.
+  - `Btn` / `ActionBar` (`src/ui/action-bar.tsx:8`, `:20`) → `ActionBar` / `ActionButton`: `hidden`
+    and `state` become Signals (`Signal.computed(building)`), and the play / stop pair of spans is one
+    `icon={Signal.computed(() => building() ? 'play' : 'stop')}`. Keep this app's CSS for
+    `[data-state]` colours and the `--inset-*` placement.
+  - `Icon` (`src/ui/icons.tsx:22`) → `Icon`; `registerIcons({ vr, box, ball, hammer })` for the
+    shapes that aren't built in.
+  - `Hierarchy` (`src/ui/hierarchy.tsx:19`) → `Tree({ filter: true, onActivate })`, with the
+    entities turned into `TreeNode`s (`info` for the flags); it rebuilds once a frame by itself.
+  - `ExamplesMenu` (`src/graph/main.tsx:34`) → `Select({ placeholder: 'Examples', onPick })`.
+  - `SheetGrip` (`src/ui/dock.tsx:15`) → `SheetGrip({ fraction: sheetFraction })`.
+- `ScriptEditor` and `ScriptBanner` stay here.
 
 ## 4. Check
 
