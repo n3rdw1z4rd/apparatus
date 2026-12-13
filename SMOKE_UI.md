@@ -15,9 +15,10 @@ Written 2026-12-13, against `main` at `55f55ce`.
   picks the version, so don't bump or publish anything yourself. To try it before then, build core
   from that branch (`npm ci && npm run build`) and `npm link` it, or install `file:` a packed copy
   (`npm pack`): core has no `prepare` script, so installing straight from GitHub gets no `dist/`.
-- **Reference:** core's `README.md` ("JSX and UI"), `src/smoke-ui/components/README.md`,
-  `src/smoke-ui/node-graph/README.md`, and `src/smoke-ui/components/CONSOLIDATION.md` (the plan for
-  shared components, and which app copies they replace).
+- **Reference:** core's docs site, https://n3rdw1z4rd.github.io/core/ (in core's repo: `docs/`,
+  run with `npm run docs`): the smoke-ui pages (`docs/smoke-ui/`), the graph editor
+  (`docs/graph/editor.md`) and the API reference. Also `src/smoke-ui/components/CONSOLIDATION.md`
+  (the plan for shared components, and which app copies they replace).
 - **Don't change versions** in this repo's `package.json`; the owner handles versioning.
 
 ## 1. Switch packages
