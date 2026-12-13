@@ -5,7 +5,7 @@ moved into `@n3rdw1z4rd/core`, and the old packages are being deprecated. This f
 repo needs to change. It was written from a read of the code; nothing here has been changed yet.
 Delete this file in the PR that finishes the work.
 
-Written 2026-12-13, against `main` at `78b8f00`.
+Written 2026-12-13, against `main` at `55f55ce`.
 
 ## Before you start
 
